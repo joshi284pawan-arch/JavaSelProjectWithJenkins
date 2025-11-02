@@ -1,0 +1,18 @@
+package org.pawanframework.pageObjects.android;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.pagefactory.AndroidBy;
+
+public class formPage {
+
+	//driver.findElement(By.xpath("//android.widget.Button[@text='I am a VOLUNTEER DRIVER']")).click();
+	
+	public formPage(AndroidDriver driver)
+	
+	@AndroidBy(id="//android.widget.Button[@text='I am a VOLUNTEER DRIVER']")
+	private WebElement imVolunteerDriver;
+	
+}

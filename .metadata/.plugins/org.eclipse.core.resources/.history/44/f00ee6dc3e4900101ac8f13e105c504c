@@ -1,0 +1,55 @@
+package stepDefinitions;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+
+import com.aventstack.extentreports.gherkin.model.Scenario;
+
+import io.cucumber.java.After;
+import io.cucumber.java.AfterStep;
+import utils.TestContextSetup;
+
+public class hooks {
+	// Background keyword runs only in that feature file while hooks run for all feature files
+// watever we write in hooks it will run before all the feature files.
+//hooks can also be used to run wit specific tags see 19 video cucumber bdd one
+	// runing hierrachy is Hooks @Before-> than Background -> then Scenario -> then After
+	// take screenshot as is an interface in selenium
+	
+
+TestContextSetup testContextSetup;
+	
+	public Hooks(TestContextSetup testContextSetup)
+	{
+		
+		this.testContextSetup = testContextSetup;
+	}
+	@After
+	public void AfterScenario() throws IOException
+	{
+		
+		testContextSetup.testBase.WebDriverManager().quit();
+		
+	}
+	
+	@AfterStep
+	public void AddScreenshot(Scenario scenario) throws IOException
+	{
+		WebDriver driver =testContextSetup.testBase.WebDriverManager();
+		if(scenario.isFailed())
+		{
+		//screenshot
+		File sourcePath= 	((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+		byte[] fileContent = FileUtils.readFileToByteArray(sourcePath);
+		scenario.attach(fileContent, "image/png", "image");
+		
+		}
+		
+	}
+
+}

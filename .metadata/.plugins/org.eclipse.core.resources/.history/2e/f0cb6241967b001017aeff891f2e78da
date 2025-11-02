@@ -1,0 +1,40 @@
+package stepDefinitions;
+
+import org.openqa.selenium.WebDriver;
+import utils.TestContextSetup;
+import pageObjects.DemoAutomationPage;
+import pageObjects.PageObjectManager;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import utils.TestContextSetup;
+
+public class DemoAutomationStepDef {
+	public WebDriver driver;
+	TestContextSetup testContextSetup;
+	PageObjectManager pageObjectManager;
+	public String DemoAutomationPage;
+	
+	public  DemoAutomationStepDef(TestContextSetup testContextSetup)
+	{
+		this.testContextSetup=testContextSetup;
+		this.DemoAutomationPage =testContextSetup.pageObjectManager.demoAutomationPage();
+		
+	}
+
+	@Given("User is on DemoAutomation testing page")
+	public void user_is_on_demo_automation_testing_page() throws Exception {
+		
+	    System.out.println("Page is loaded");
+	    Thread.sleep(1000);
+	    
+	     
+	}
+
+	@When("User clicks on Skip Sign in button in Demo automation page")
+	public void user_clicks_on_skip_sign_in_button_in_demo_automation_page() {
+		
+	    
+	}
+
+
+}

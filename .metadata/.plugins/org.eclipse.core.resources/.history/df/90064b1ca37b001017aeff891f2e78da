@@ -1,0 +1,27 @@
+package pageObjects;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+
+public class DemoAutomationPage {
+	public WebDriver driver;
+
+	public DemoAutomationPage(WebDriver driver)
+	{
+		this.driver = driver;
+		
+	}
+	
+	By skipSignInButton = By.xpath("//button[contains( text(),'Skip Sign In')]");
+	//By checkOutButton = By.xpath("//button[contains(text(),'PROCEED TO CHECKOUT')]");
+	
+	public void clickSkipSignInButton()
+	{
+		System.out.println("Check skip sign in button is present");
+		Assert.assertTrue(driver.findElement(skipSignInButton).isDisplayed());
+		System.out.println("Skip sign in button is clicked");
+		driver.findElement(skipSignInButton).click();
+		
+	}
+}

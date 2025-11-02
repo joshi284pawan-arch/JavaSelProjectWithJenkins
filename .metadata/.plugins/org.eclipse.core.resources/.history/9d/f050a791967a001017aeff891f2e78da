@@ -1,0 +1,10 @@
+Feature: QA demo site automation
+
+Scenario: Demo automation testing
+
+Given User is on DemoAutomation testing page
+
+
+
+
+

@@ -1,0 +1,10 @@
+Feature: QA demo site automation
+
+Scenario Outline: Search Experience for product search in both home and Offers page
+
+Given User is on DemoAutomation testing page
+
+
+
+
+

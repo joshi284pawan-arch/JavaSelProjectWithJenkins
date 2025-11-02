@@ -1,0 +1,30 @@
+package programPractice;
+
+import java.util.HashMap;
+import java.util.Map.Entry;
+
+public class NonRepeatingCharstringHashmap {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+ String str = "aaabbccceddd";
+ 
+ HashMap <Character,Integer> hs = new HashMap<Character,Integer>();
+ 
+ for (char ch: str.toCharArray())
+ {
+	 hs.put(ch, hs.getOrDefault(ch, 0)+1);
+ }
+ System.out.println("values "+" "+hs);
+		 
+ for (Entry<Character, Integer> h: hs.entrySet())
+ {
+	 if (h.equals(1))
+	 {
+		System.out.println("new is"+ h.getValue()); 
+	 }
+ }
+ 
+	}
+
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="cucumberOptions.TestNGTestRunner" tests="3" started="3" failures="1" errors="0" ignored="0">
+  <testsuite name="cucumberOptions.TestNGTestRunner" time="48.603">
+    <testcase name="runScenario" classname="cucumberOptions.TestNGTestRunner" time="16.428"/>
+    <testcase name="runScenario" classname="cucumberOptions.TestNGTestRunner" time="15.963"/>
+    <testcase name="runScenario" classname="cucumberOptions.TestNGTestRunner" time="16.212">
+      <failure>
+      java.lang.AssertionError: expected [Beetroot] but found [No data]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1590)
+at org.testng.Assert.assertEqualsImpl(Assert.java:150)
+at org.testng.Assert.assertEquals(Assert.java:132)
+at org.testng.Assert.assertEquals(Assert.java:656)
+at org.testng.Assert.assertEquals(Assert.java:666)
+at stepDefinitions.OfferPageStepDefinition.validate_product_name_in_Offers_page(OfferPageStepDefinition.java:58)
+at ✽.validate product name in offers page matches with Landing Page(file:///C:/Users/Admin/eclipse-workspace/javaSelframework/src/test/java/features/searchProduct.feature:8)
+
+    </failure>
+    </testcase>
+  </testsuite>
+</testrun>

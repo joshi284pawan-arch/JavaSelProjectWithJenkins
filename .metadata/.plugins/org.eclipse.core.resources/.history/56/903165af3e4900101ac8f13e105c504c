@@ -1,0 +1,10 @@
+package stepDefinitions;
+
+public class hooks {
+	// Background keyword runs only in that feature file while hooks run for all feature files
+// watever we write in hooks it will run before all the feature files.
+//hooks can also be used to run wit specific tags see 19 video cucumber bdd one
+	// runing hierrachy is Hooks @Before-> than Background -> then Scenario -> then After
+
+	
+}

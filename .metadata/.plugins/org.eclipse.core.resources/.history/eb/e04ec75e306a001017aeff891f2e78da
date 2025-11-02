@@ -1,0 +1,31 @@
+package programPractice;
+
+import java.util.HashMap;
+
+public class countCharactersnvalueinString {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+  
+		String str = "India";
+		 
+		char string[] = str.toCharArray();
+		
+		HashMap<Character,Integer> hs = new HashMap<Character,Integer>();
+		
+		for (char c: string)
+		{
+			if (hs.containsKey(c))
+			{
+				hs.put(c, hs.getOrDefault(hs, 0)+1);
+			}
+			else
+			{
+				hs.put(c, 1);
+			}
+		}
+		
+		System.out.println("value of char is" + " "+hs);
+	}
+
+}

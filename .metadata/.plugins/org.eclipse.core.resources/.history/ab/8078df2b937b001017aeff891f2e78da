@@ -1,0 +1,11 @@
+Feature: QA demo site automation
+
+@qademo
+Scenario: Demo automation testing
+
+Given User is on DemoAutomation testing page
+
+
+
+
+

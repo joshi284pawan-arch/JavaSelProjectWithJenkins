@@ -1,0 +1,98 @@
+package pageObjects;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+
+import io.cucumber.java.en.Then;
+
+public class DemoAutomationPage {
+	public WebDriver driver;
+
+	public DemoAutomationPage(WebDriver driver)
+	{
+		this.driver = driver;
+		
+	}
+	
+	By skipSignInButton = By.xpath("//button[contains( text(),'Skip Sign In')]");
+	//By checkOutButton = By.xpath("//button[contains(text(),'PROCEED TO CHECKOUT')]");
+	By firstName =By.xpath("//input[@placeholder='First Name']");
+	// Last Name
+	By lasttName =By.xpath("//input[@placeholder='Last Name']");
+	
+	By emailId = By.cssSelector("input[type='email']");
+	
+	By phoneNumber = By.cssSelector("input[type='tel']");
+	
+	//By Gender = By.xpath("//div[@class='form-group']/div/label/input[@value='"+ GenderValue +"']");
+	
+	By GenderMale = By.xpath("//input[@value='Male']");
+	
+	By GenderFemale = By.xpath("//input[@value='FeMale']");
+	
+	By Cricket = By.xpath("//input[@value='Cricket']");
+	
+	By Movies = By.xpath("//input[@value='Movies']");
+	
+	By Hockey = By.xpath("//input[@value='Hockey']");
+	
+	
+	public void clickSkipSignInButton()
+	{
+		System.out.println("Check skip sign in button is present");
+		Assert.assertTrue(driver.findElement(skipSignInButton).isDisplayed());
+		System.out.println("Skip sign in button is clicked");
+		driver.findElement(skipSignInButton).click();
+		
+	}
+	
+	public void enterFirstLastEmailPhoneValues(String FirstName, String LastName, String EmailAddress, String PhoneNumber) {
+		// for first name
+		System.out.println("Check First Name in button is present");
+		Assert.assertTrue(driver.findElement(firstName).isDisplayed());
+		System.out.println("First name value is entered");
+		driver.findElement(firstName).sendKeys(FirstName);
+		
+		// for last name
+				System.out.println("Check Last Name in button is present");
+				Assert.assertTrue(driver.findElement(lasttName).isDisplayed());
+				System.out.println("Last name value is entered");
+				driver.findElement(lasttName).sendKeys(LastName);
+				
+				// for Email
+				System.out.println("Check Email in button is present");
+				Assert.assertTrue(driver.findElement(emailId).isDisplayed());
+				System.out.println("Email value is entered");
+				driver.findElement(emailId).sendKeys(EmailAddress);
+				
+				// for Phone
+				System.out.println("Check Phone in button is present");
+				Assert.assertTrue(driver.findElement(phoneNumber).isDisplayed());
+				System.out.println("Phone value is entered");
+				driver.findElement(phoneNumber).sendKeys(PhoneNumber);
+	}
+
+	public void enterGenderHobbiesLanguage(String Gender, String Hobbies, String Languages) {
+		
+		System.out.println("Check Gender checkbox for male and female is present");
+		Assert.assertTrue(driver.findElement(GenderMale).isDisplayed());
+		Assert.assertTrue(driver.findElement(GenderFemale).isDisplayed());
+		
+		if (Gender.equalsIgnoreCase("Male"))
+		{
+			driver.findElement(GenderMale).click();
+		}
+		else
+		{
+			driver.findElement(GenderFemale).click();
+			
+		}
+		
+		System.out.println("Check Hobbies checkbox for Cricket Movies and Hockey is present");
+		Assert.assertTrue(driver.findElement(Cricket).isDisplayed());
+		Assert.assertTrue(driver.findElement(Movies).isDisplayed());
+		Assert.assertTrue(driver.findElement(Hockey).isDisplayed());
+		
+	}
+}

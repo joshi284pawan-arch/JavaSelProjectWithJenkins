@@ -1,0 +1,17 @@
+package stepDefinitions;
+
+import org.openqa.selenium.WebDriver;
+
+import io.cucumber.java.en.Given;
+
+public class DemoAutomationStepDef {
+	public WebDriver driver;
+
+		@Given("User is on DemoAutomation testing page")
+		public void user_is_on_demo_automation_testing_page() {
+			
+			
+		}
+
+
+}

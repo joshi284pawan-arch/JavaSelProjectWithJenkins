@@ -1,0 +1,32 @@
+package stepDefinitions;
+
+import org.openqa.selenium.WebDriver;
+import utils.TestContextSetup;
+
+
+import io.cucumber.java.en.Given;
+import utils.TestContextSetup;
+
+public class DemoAutomationStepDef {
+	public WebDriver driver;
+	TestContextSetup testContextSetup;
+	public String DemoAutomationPage;
+	
+	public void LandingPageStepDefinition(TestContextSetup testContextSetup)
+	{
+		this.testContextSetup=testContextSetup;
+		this.DemoAutomationPage =testContextSetup.pageObjectManager.DemoAutomationPage();
+		
+	}
+
+	@Given("User is on DemoAutomation testing page")
+	public void user_is_on_demo_automation_testing_page() {
+		
+	    System.out.println("Page is loaded");
+	    
+	     
+	}
+
+
+
+}

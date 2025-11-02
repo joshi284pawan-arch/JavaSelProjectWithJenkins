@@ -1,0 +1,63 @@
+package pageObjects;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+
+import io.cucumber.java.en.Then;
+
+public class DemoAutomationPage {
+	public WebDriver driver;
+
+	public DemoAutomationPage(WebDriver driver)
+	{
+		this.driver = driver;
+		
+	}
+	
+	By skipSignInButton = By.xpath("//button[contains( text(),'Skip Sign In')]");
+	//By checkOutButton = By.xpath("//button[contains(text(),'PROCEED TO CHECKOUT')]");
+	By firstName =By.xpath("//input[@placeholder='First Name']");
+	// Last Name
+	By lasttName =By.xpath("//input[@placeholder='Last Name']");
+	
+	By emailId = By.cssSelector("input[type='email']");
+	
+	By phoneNumber = By.cssSelector("input[type='tel']");
+	
+	
+	public void clickSkipSignInButton()
+	{
+		System.out.println("Check skip sign in button is present");
+		Assert.assertTrue(driver.findElement(skipSignInButton).isDisplayed());
+		System.out.println("Skip sign in button is clicked");
+		driver.findElement(skipSignInButton).click();
+		
+	}
+	
+	public void enterFirstLastEmailPhoneValues(String FirstName, String LastName, String EmailAddress, String PhoneNumber) {
+		// for first name
+		System.out.println("Check First Name in button is present");
+		Assert.assertTrue(driver.findElement(firstName).isDisplayed());
+		System.out.println("Skip sign in button is clicked");
+		driver.findElement(firstName).sendKeys(FirstName);
+		
+		// for last name
+				System.out.println("Check Last Name in button is present");
+				Assert.assertTrue(driver.findElement(lasttName).isDisplayed());
+				System.out.println("Skip sign in button is clicked");
+				driver.findElement(lasttName).sendKeys(LastName);
+				
+				// for Email
+				System.out.println("Check Email in button is present");
+				Assert.assertTrue(driver.findElement(emailId).isDisplayed());
+				System.out.println("Skip sign in button is clicked");
+				driver.findElement(emailId).sendKeys(EmailAddress);
+				
+				// for Phone
+				System.out.println("Check Phone in button is present");
+				Assert.assertTrue(driver.findElement(phoneNumber).isDisplayed());
+				System.out.println("Skip sign in button is clicked");
+				driver.findElement(phoneNumber).sendKeys(PhoneNumber);
+	}
+}

@@ -1,0 +1,18 @@
+Feature: QA demo site automation
+
+@qademo
+Scenario Outline: Demo automation testing
+
+Given User is on DemoAutomation testing page
+
+When User clicks on Skip Sign in button in Demo automation page
+
+Then enter the "<firstName>" "<lastName>" "<emailAddress>" and "<phoneNumber>"
+
+
+
+
+Examples:
+      | firstName    | lastName    | emailAddress | phoneNumber |
+      | testuser1    | pass123     |              |             |
+      
